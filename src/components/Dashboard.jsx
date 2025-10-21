@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react'
-import Sidebar from './Sidebar'
 import Header from './Header'
 import StatsCards from './StatsCards'
 import Chart from './Chart'
@@ -7,7 +6,6 @@ import DataTable from './DataTable'
 import ActivityFeed from './ActivityFeed'
 
 const Dashboard = () => {
-  const [sidebarOpen, setSidebarOpen] = useState(false)
   const [selectedTimeframe, setSelectedTimeframe] = useState('7d')
   const [dashboardData, setDashboardData] = useState({
     stats: {
@@ -84,11 +82,8 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard">
-      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-      
-      <div className={`dashboard-main ${sidebarOpen ? 'sidebar-open' : ''}`}>
+      <div className="dashboard-main">
         <Header 
-          onMenuClick={() => setSidebarOpen(!sidebarOpen)}
           selectedTimeframe={selectedTimeframe}
           onTimeframeChange={setSelectedTimeframe}
         />

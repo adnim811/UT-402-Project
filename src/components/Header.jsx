@@ -1,13 +1,8 @@
-const Header = ({ onMenuClick, selectedTimeframe, onTimeframeChange }) => {
+const Header = ({ selectedTimeframe, onTimeframeChange }) => {
   return (
     <header className="dashboard-header">
       <div className="header-left">
-        <button className="menu-button" onClick={onMenuClick}>
-          <span className="hamburger"></span>
-          <span className="hamburger"></span>
-          <span className="hamburger"></span>
-        </button>
-        <h1>Dashboard</h1>
+        <h1>Analytics Dashboard</h1>
       </div>
       
       <div className="header-right">
@@ -21,13 +16,6 @@ const Header = ({ onMenuClick, selectedTimeframe, onTimeframeChange }) => {
             <option value="30d">Last 30 days</option>
             <option value="90d">Last 90 days</option>
           </select>
-        </div>
-        
-        <div className="user-profile">
-          <div className="avatar">
-            <span>AD</span>
-          </div>
-          <span className="user-name">Admin User</span>
         </div>
       </div>
     </header>
